@@ -11,11 +11,7 @@ import {
   type StatItem,
   type TextCard,
 } from "@/lib/site-content-defaults";
-
-const ADMIN_KEY =
-  typeof process !== "undefined"
-    ? process.env.NEXT_PUBLIC_ADMIN_API_KEY || "iot-admin"
-    : "iot-admin";
+import { ImageUrlUpload } from "@/components/admin/ImageUrlUpload";
 
 type Tab =
   | "brand"
@@ -178,8 +174,8 @@ export function AdminControlCenter() {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          "x-admin-key": ADMIN_KEY,
         },
+        credentials: "include",
         body: JSON.stringify(content),
       });
       if (!res.ok) throw new Error("fail");
@@ -187,7 +183,7 @@ export function AdminControlCenter() {
       setContent(data);
       setStatus("Content saved — refresh the site to see changes");
     } catch {
-      setStatus("Failed — check ADMIN_API_KEY");
+      setStatus("Failed — login required or MongoDB error");
     } finally {
       setLoading(false);
     }
@@ -202,8 +198,8 @@ export function AdminControlCenter() {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          "x-admin-key": ADMIN_KEY,
         },
+        credentials: "include",
         body: JSON.stringify({ gtmId }),
       });
       if (!res.ok) throw new Error("fail");
@@ -211,7 +207,7 @@ export function AdminControlCenter() {
       setGtmId(data.gtmId || "");
       setStatus("GTM saved");
     } catch {
-      setStatus("Failed — check ADMIN_API_KEY");
+      setStatus("Failed — login required or MongoDB error");
     } finally {
       setLoading(false);
     }
@@ -612,8 +608,8 @@ export function AdminControlCenter() {
             </button>
           </div>
           <p className="text-sm text-white/50">
-            Image path like <code className="text-[var(--accent)]">/images/yourfile.png</code> (put
-            files in <code className="text-[var(--accent)]">public/images/</code>).
+            Each project image accepts a full URL or upload (saved to{" "}
+            <code className="text-[var(--accent)]">/uploads/</code>).
           </p>
           {content.projects.map((p, i) => (
             <div key={i} className="space-y-3 rounded-xl border border-white/10 p-4">
@@ -651,8 +647,8 @@ export function AdminControlCenter() {
                     setContent((c) => ({ ...c, projects }));
                   }}
                 />
-                <Field
-                  label="Image path"
+                <ImageUrlUpload
+                  label="Project image"
                   value={p.image}
                   onChange={(image) => {
                     const projects = [...content.projects];

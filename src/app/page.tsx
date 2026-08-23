@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowDown, ArrowRight, ExternalLink } from "lucide-react";
 import { LiveViewCanvasLazy } from "@/components/3d/LiveViewLazy";
+import { ProjectImage } from "@/components/ProjectImage";
 import { SectionBlend } from "@/components/motion/SectionBlend";
 import { SideIn } from "@/components/motion/SideIn";
 import { useSiteContent } from "@/hooks/useSiteContent";
@@ -178,11 +178,9 @@ export default function HomePage() {
               <SideIn key={p.title} from={i % 2 === 0 ? "left" : "right"} delay={i * 0.04}>
                 <article className="overflow-hidden rounded-xl border border-[var(--line)] bg-white/[0.03]">
                   <div className="relative h-28 bg-[var(--bg)] sm:h-32 lg:h-36">
-                    <Image
+                    <ProjectImage
                       src={p.image}
                       alt={p.title}
-                      fill
-                      className="object-cover"
                       sizes="(max-width:1024px) 50vw, 33vw"
                     />
                   </div>
