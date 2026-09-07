@@ -38,3 +38,6 @@ yarn-error.log*
 
 # local settings fallback
 .data/
+
+.vercel
+.env*
